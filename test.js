@@ -1,0 +1,6 @@
+const assert = require('node:assert/strict')
+const analyze = require('./engine.js')
+assert.equal(analyze('Trial?\nTrial lasts 14 days').status,'Matching passage')
+assert.equal(analyze('Trial cost?\nTrial lasts 14 days').status,'Insufficient evidence')
+assert.throws(()=>analyze('trial'))
+console.log('SourceNest tests passed')

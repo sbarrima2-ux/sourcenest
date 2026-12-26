@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SourceNest · Ask your notes</title><meta name="description" content="Rank passages by keyword coverage and quote the strongest match with its line number.">
+<style>
+:root{--accent:#bbaaff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:1230px;background:#101318;color:#f7f8fa;font:16px/1.55 system-ui}
+nav,header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:22px 0;border-bottom:1px solid #343941}footer{border-top:1px solid #343941;border-bottom:none;margin-top:38px}
+strong{font-size:21px;letter-spacing:-1px}strong span,small,a{color:var(--accent)}small{font:bold 12px monospace;letter-spacing:2px}
+header{padding:44px 0}header div{width:67%}svg{width:30%}h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.06em;line-height:1.05;margin:13px 0}
+p,footer{color:#bac2ce}p{max-width:58ch;margin:10px 0}a,button{font:600 14px system-ui;text-decoration:none;cursor:pointer}
+button,.pill{border:1px solid #484f5a;background:transparent;color:white;padding:10px 16px;border-radius:24px}
+button:hover,a:hover{text-decoration:underline}#run,.pill{color:#11161b;background:var(--accent);border-color:transparent}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section{min-width:0;padding:24px;border:1px solid #363c46;background:#191e26;border-radius:20px;display:flex;flex-direction:column;gap:18px}
+label{font-weight:600;font-size:14px}textarea,pre{font:14px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#101318;padding:16px;border:1px solid #363c46;border-radius:12px;color:#ecf1f6;margin:0;min-height:188px;width:100%;flex:1}
+textarea{resize:vertical}pre{max-height:330px;overflow:auto}h2{margin:0;font-size:25px;letter-spacing:-1px;color:var(--accent)}#meta,aside,footer{font-size:13px;color:#b7c1d0}aside{margin-top:18px}#meta{margin-top:4px}
+@media(max-width:760px){main{grid-template-columns:1fr}svg{display:none}header div{width:100%}header{padding:28px 0}section{padding:17px}nav strong{width:100%}}
+</style>
+<nav><strong><span>◩</span> SourceNest</strong><div class="bar"><a href="https://github.com/sbarrima2-ux/sourcenest">GitHub ↗</a><button id="share">Share</button><a class="pill" href="https://github.com/sbarrima2-ux/sourcenest/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20SourceNest.%20Please%20reply%20here." title="Open a public sponsorship inquiry">♡ Sponsor</a></div></nav>
+<header><div><small>04 / RETRIEVAL</small><h1>Ask your notes</h1><p>Rank passages by keyword coverage and quote the strongest match with its line number.</p></div><svg aria-hidden="true" viewBox="0 0 300 200" fill="none" stroke="#bbaaff"><rect x="56" y="24" width="150" height="150" rx="74" transform="rotate(32 150 100) translate(0.0 0)"/><rect x="58" y="25" width="147" height="147" rx="74" transform="rotate(37 150 100) translate(1.7 0)"/><rect x="60" y="26" width="144" height="144" rx="74" transform="rotate(42 150 100) translate(3.4 0)"/><rect x="62" y="27" width="141" height="141" rx="74" transform="rotate(47 150 100) translate(5.1 0)"/><rect x="64" y="28" width="138" height="138" rx="74" transform="rotate(52 150 100) translate(6.8 0)"/><rect x="66" y="29" width="135" height="135" rx="74" transform="rotate(57 150 100) translate(8.5 0)"/><rect x="68" y="30" width="132" height="132" rx="74" transform="rotate(62 150 100) translate(10.2 0)"/><rect x="70" y="31" width="129" height="129" rx="74" transform="rotate(67 150 100) translate(11.9 0)"/><rect x="72" y="32" width="126" height="126" rx="74" transform="rotate(72 150 100) translate(13.6 0)"/><rect x="74" y="33" width="123" height="123" rx="74" transform="rotate(77 150 100) translate(15.299999999999999 0)"/><rect x="76" y="34" width="120" height="120" rx="74" transform="rotate(82 150 100) translate(17.0 0)"/><rect x="78" y="35" width="117" height="117" rx="74" transform="rotate(87 150 100) translate(18.7 0)"/><rect x="80" y="36" width="114" height="114" rx="74" transform="rotate(92 150 100) translate(20.4 0)"/><rect x="82" y="37" width="111" height="111" rx="74" transform="rotate(97 150 100) translate(22.099999999999998 0)"/><rect x="84" y="38" width="108" height="108" rx="74" transform="rotate(102 150 100) translate(23.8 0)"/><rect x="86" y="39" width="105" height="105" rx="74" transform="rotate(107 150 100) translate(25.5 0)"/><rect x="88" y="40" width="102" height="102" rx="74" transform="rotate(112 150 100) translate(27.2 0)"/><rect x="90" y="41" width="99" height="99" rx="74" transform="rotate(117 150 100) translate(28.9 0)"/><rect x="92" y="42" width="96" height="96" rx="74" transform="rotate(122 150 100) translate(30.599999999999998 0)"/><rect x="94" y="43" width="93" height="93" rx="74" transform="rotate(127 150 100) translate(32.3 0)"/><rect x="96" y="44" width="90" height="90" rx="74" transform="rotate(132 150 100) translate(34.0 0)"/><rect x="98" y="45" width="87" height="87" rx="74" transform="rotate(137 150 100) translate(35.699999999999996 0)"/><rect x="100" y="46" width="84" height="84" rx="74" transform="rotate(142 150 100) translate(37.4 0)"/><rect x="102" y="47" width="81" height="81" rx="74" transform="rotate(147 150 100) translate(39.1 0)"/><rect x="104" y="48" width="78" height="78" rx="74" transform="rotate(152 150 100) translate(40.8 0)"/><rect x="106" y="49" width="75" height="75" rx="74" transform="rotate(157 150 100) translate(42.5 0)"/><rect x="108" y="50" width="72" height="72" rx="74" transform="rotate(162 150 100) translate(44.199999999999996 0)"/><rect x="110" y="51" width="69" height="69" rx="74" transform="rotate(167 150 100) translate(45.9 0)"/></svg></header>
+<main><section><div class="bar"><label for="input">Question first, then one passage per line</label><button id="reset">Example</button></div>
+<textarea id="input" spellcheck="false" maxlength="100000">How long is the trial?
+The studio plan includes five seats.
+The free trial lasts 14 days.
+Invoices arrive on the first Monday.</textarea>
+<div class="bar"><small>LOCAL ONLY</small><button id="run">Find evidence →</button></div></section>
+<section aria-live="polite"><div><h2 id="status"></h2><div id="meta"></div></div><pre id="out"></pre>
+<div class="bar"><button id="copy">Copy result</button><button id="save">Download ↓</button></div></section></main>
+<aside>All remaining keywords must occur in one line. A match can still be incomplete or contradictory.</aside>
+<footer><a href="https://github.com/sbarrima2-ux">@sbarrima2-ux</a> Share sends the demo link only. Sponsor opens a public GitHub inquiry.</footer>
+<script src="engine.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const input=el('input'), example=input.value
+function render(){
+ let report
+ try {
+   if(!input.value.trim()) throw Error('Enter some text first.')
+   report=analyze(input.value)
+ } catch(error){report={status:'Check your input',details:[],output:error.message,error:true}}
+ el('status').textContent=report.status
+ el('meta').textContent=report.details.join('  ·  ')
+ el('out').textContent=report.output
+ el('copy').disabled=el('save').disabled=!!report.error
+}
+input.oninput=()=>{el('status').textContent='Ready to run';el('meta').textContent=el('out').textContent='';el('copy').disabled=el('save').disabled=true}
+el('run').onclick=render
+el('reset').onclick=()=>{input.value=example;render()}
+async function copy(id,value){
+ const b=el(id), old=b.textContent
+ try{await navigator.clipboard.writeText(value);b.textContent='Copied';setTimeout(()=>b.textContent=old,1500)}
+ catch{prompt('Copy this text',value)}
+}
+el('share').onclick=()=>copy('share','https://sbarrima2-ux.github.io/sourcenest/')
+el('copy').onclick=()=>copy('copy',el('out').textContent)
+el('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([el('out').textContent],{type:'text/plain'}))
+ link.download='sourcenest.txt'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+render()
+</script></html>
