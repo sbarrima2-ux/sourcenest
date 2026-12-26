@@ -2,7 +2,7 @@
 
 # SourceNest
 
-Rank passages by keyword coverage and quote the strongest match with its line number.
+Find lines that match your question and compare up to three passages with line numbers.
 
 **[Open demo ↗](https://sbarrima2-ux.github.io/sourcenest/)** · [Sponsor this project](https://github.com/sbarrima2-ux/sourcenest/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20SourceNest.%20Please%20reply%20here.) · [Report a problem](https://github.com/sbarrima2-ux/sourcenest/issues/new)
 
@@ -21,7 +21,7 @@ Copy or download the result. Share copies the demo URL without your input. Proce
 
 ## How it works
 
-All remaining keywords must occur in one line. A match can still be incomplete or contradictory.
+All keywords must appear on one line. “How long” also requires a duration such as 14 days. Compare up to three quotes and verify the meaning yourself.
 
 
 
