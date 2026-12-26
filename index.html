@@ -59,9 +59,18 @@ Invoices arrive on the first Monday.</textarea>
 03   Retry once, then cite the text or decline.
 
 Use up to 20 short passages.</pre><div id="visual"></div>
+<details><summary style="cursor:pointer;color:var(--accent)">View saved example · no download</summary>
+<p>Recorded with the original sample and Qwen2.5 on Node. This stays the same when you edit the input.</p>
+<pre tabindex="0">14 days
+Line 3 · “The free trial lasts 14 days.”
+
+Search · How long is the trial?
+Line 3 · BM25 0.98 · cosine 0.61
+Line 4 · BM25 0.00 · cosine 0.16
+Line 2 · BM25 0.00 · cosine 0.11</pre></details>
 <div class="bar"><button id="exportResult" disabled>Download result ↓</button><button id="stop" hidden>Stop</button></div>
 </section></div>
-<p id="modelNote">Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.</p>
+<p id="modelNote">Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Allow several minutes on desktop. Run one model at a time.</p>
 <main hidden><section><div class="bar"><label for="input">Question first, then one passage per line</label><div class="bar"><button id="alt">Try conflicting notes</button><button id="reset">Reset</button></div></div>
 <textarea id="input" spellcheck="false" aria-describedby="limits">How long is the trial?
 The studio plan includes five seats.
@@ -190,7 +199,7 @@ el('infer').onclick=async()=>{
  busy(true)
  try{
  if(location.protocol==='file:')throw Error('Open the hosted demo or use a local HTTP server.')
- worker??=new Worker('./worker.mjs?v=3',{type:'module'})
+ worker??=new Worker('./worker.mjs?v=32',{type:'module'})
  worker.onmessage=e=>{
    if(id!==generation)return
    if(e.data.progress)el('answer').textContent=e.data.progress

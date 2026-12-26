@@ -29,8 +29,8 @@ export function runtime(progress=()=>{}){
     async generate(prompt,max=24){
       const model=await load('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',
         '22942cb7d7ba4cc81bb4673549ca4d4614469b5e',progress)
-      progress('Running Qwen on this device…')
-      const [out]=await model(prompt,{max_new_tokens:max,do_sample:false,return_full_text:false})
+      progress('Running Qwen on this device… This can take several minutes.')
+      const [out]=await model(prompt,{max_new_tokens:max,do_sample:false,repetition_penalty:1,temperature:1,top_p:1,return_full_text:false})
       const raw=out.generated_text
       const count=s=>model.tokenizer.encode(s,{add_special_tokens:false}).length
       return {text:raw.trim().split('\n')[0].trim(),tokens:count(prompt)+count(raw)}

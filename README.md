@@ -48,3 +48,14 @@ Serve this directory with `python3 -m http.server 8080`. The browser and tests s
 ### Model sources
 
 [Qwen2.5 0.5B Instruct](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) via [Transformers.js](https://huggingface.co/docs/transformers.js) and [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2). Revisions are pinned in runtime.mjs. Model outputs can be wrong. Test with non-sensitive examples first.
+
+### Run locally with Node 22
+
+Use the same model and validation pipeline outside the browser. The first run downloads and caches the model files.
+
+```sh
+npm install --no-save --ignore-scripts @huggingface/transformers@3.8.1
+node cli.mjs sample.txt
+```
+
+Replace sample.txt with your input path or pipe UTF-8 text into the command.
