@@ -24,6 +24,7 @@ export async function run(input,api){
     throw Error('Enter a specific question (250 characters max) and 1–20 passages of up to 600 characters each.')
   const vectors=await api.embed([q,...docs.map(d=>d.text)])
   const trace=[]
+  const candidates=new Map()
   const duration=/how long|duration/i.test(q)
   const unit=/\b\d+[- ](?:day|week|month|year|hour|minute|second)s?\b/i
   const rewrite=words(q).join(' ')+(duration?' duration lasts days weeks':' facts details')
@@ -35,6 +36,12 @@ export async function run(input,api){
     for(const d of ranked.slice(0,3)){
       trace.push('Line '+d.n+' · BM25 '+d.bm.toFixed(2)+' · cosine '+d.cosine.toFixed(2))
       if(d.cosine<0.34 || (duration&&!unit.test(d.text))) continue
+      // Keep only direct subject + duration statements. Do not guess across clauses.
+      if(duration && d.cosine>=0.5 && words(q).length===1){
+        const direct=/^\s*(?:the |a )?(?:free )?([a-z]+) (?:lasts|runs for|is) (\d+ (?:days?|hours?|weeks?|months?|years?))(?: long)?[.!]?\s*$/i.exec(d.text)
+        if(direct && direct[1].toLowerCase()!==words(q)[0]) continue
+        if(direct) candidates.set(d.n,{answer:direct[2],d})
+      }
       const prompt='Passage: Accounts cost $5.\nQuestion: What does an account cost?\nAnswer: $5\nPassage: The gym is closed.\nQuestion: What does an account cost?\nAnswer: UNKNOWN\nPassage: '+d.text+'\nQuestion: '+q+'\nAnswer:'
       const answer=(await api.generate(prompt,16)).text.replace(/[.!]+$/,'').trim()
       const pos=d.text.toLowerCase().indexOf(answer.toLowerCase())
@@ -48,6 +55,11 @@ export async function run(input,api){
         meta:search===q?'First retrieval':'Recovered after query rewrite',
         body:supported.map(({answer,d})=>answer+'\nLine '+d.n+' · “'+d.text+'”').join('\n\n')+'\n\n'+trace.join('\n')}
     }
+  }
+  if(candidates.size===1){
+    const [{answer,d}]=candidates.values()
+    return {title:'Cited duration',meta:'Direct quote after two inconclusive model searches',
+      body:answer+'\nLine '+d.n+' · “'+d.text+'”\n\n'+trace.join('\n')}
   }
   return {title:'Insufficient evidence',meta:'Two searches · no verified quote',
     body:'Not found in the source documents.\n\n'+trace.join('\n')}

@@ -199,7 +199,7 @@ el('infer').onclick=async()=>{
  busy(true)
  try{
  if(location.protocol==='file:')throw Error('Open the hosted demo or use a local HTTP server.')
- worker??=new Worker('./worker.mjs?v=32',{type:'module'})
+ worker??=new Worker('./worker.mjs?v=33',{type:'module'})
  worker.onmessage=e=>{
    if(id!==generation)return
    if(e.data.progress)el('answer').textContent=e.data.progress

@@ -8,7 +8,7 @@ Search by meaning and keywords, retry weak matches and check the answer against 
 
 ## Hybrid retrieval
 
-Enter up to 20 single-line passages. Normalized MiniLM embeddings provide 65% of the ranking score and saturated BM25 contributes 35%. Qwen extracts a candidate from the top three passages above a similarity threshold. The verifier requires a whole, contiguous quote and checks duration units for duration questions. A failed search triggers a keyword rewrite before refusal. The trace shows source lines and scores. A matching quote can still be incomplete or misleading.
+Enter up to 20 single-line passages. Normalized MiniLM embeddings provide 65% of the ranking score and saturated BM25 contributes 35%. Qwen extracts a candidate from the top three passages above a similarity threshold. The verifier requires a whole, contiguous quote and checks duration units for duration questions. A failed search triggers a keyword rewrite before refusal. If both model attempts fail, a single high-similarity sentence explicitly giving the subject and duration can supply a labeled direct quote. The trace shows source lines and scores. A matching quote can still be incomplete or misleading.
 
 **MiniLM + Qwen2.5 · first download ≈ 550 MB**. Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.
 
