@@ -10,7 +10,7 @@ function analyze(input) {
   }).sort((a,b)=>b.hits-a.hits)
   const best=ranked[0], found=best.hits===query.length
   return {status:found?'Matching passage':'Insufficient evidence',
-    details:[best.hits+' / '+query.length+' keywords',lines.length+' passages'],
+    details:[best.hits+' / '+query.length+(query.length===1?' keyword':' keywords'),lines.length+(lines.length===1?' passage':' passages')],
     output:found?'Line '+best.n+'\n\n“'+best.line+'”':'Not found in the source documents.'}
 }
 
