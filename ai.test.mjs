@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict'
+import {run} from './ai.mjs'
+const input='How long is the trial?\nTrial lasts 14 days.'
+const api={embed:async xs=>xs.map(()=>[1,0]),generate:async()=>({text:'4 days'})}
+assert.equal((await run(input,api)).title,'Insufficient evidence')
+api.generate=async()=>({text:'14 days'})
+assert.equal((await run(input,api)).title,'Cited answer')
+assert.equal((await run('How long is the trial?\nTrial starts today',api)).title,'Insufficient evidence')
+let calls=0
+api.generate=async()=>({text:++calls===1?'UNKNOWN':'14 days'})
+assert.match((await run(input,api)).meta,/rewrite/)

@@ -2,11 +2,19 @@
 
 # SourceNest
 
-Find lines that match your question and compare up to three passages with line numbers.
+Search by meaning and keywords, retry weak matches and check the answer against the source text.
 
 **[Open demo ↗](https://sbarrima2-ux.github.io/sourcenest/)** · [Sponsor this project](https://github.com/sbarrima2-ux/sourcenest/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20SourceNest.%20Please%20reply%20here.) · [Report a problem](https://github.com/sbarrima2-ux/sourcenest/issues/new)
 
-## Try it
+## Hybrid retrieval
+
+Enter up to 20 single-line passages. Normalized MiniLM embeddings provide 65% of the ranking score and saturated BM25 contributes 35%. Qwen extracts a candidate from the top three passages above a similarity threshold. The verifier requires a whole, contiguous quote and checks duration units for duration questions. A failed search triggers a keyword rewrite before refusal. The trace shows source lines and scores. A matching quote can still be incomplete or misleading.
+
+**MiniLM + Qwen2.5 · first download ≈ 550 MB**. Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.
+
+Select **Search with AI** to run the example. Try another loads a second case.
+
+## Quick mode
 
 Question first, then one passage per line. Edit the built-in example, then select **Find evidence**.
 
@@ -27,7 +35,7 @@ All keywords must appear on one line. “How long” also requires a duration su
 
 ## Develop
 
-Open `index.html` directly or serve the directory with `python3 -m http.server 8080`. The browser and tests share the same `analyze(input)` function in [engine.js](engine.js). Run `node test.js` with Node 22 or newer. No package installation or API key needed.
+Serve this directory with `python3 -m http.server 8080`. The browser and tests share the same `analyze(input)` function in [engine.js](engine.js). Run `node test.js` and `node ai.test.mjs` with Node 22 or newer. No package installation or API key needed.
 
 ## Support
 
@@ -36,3 +44,7 @@ Open `index.html` directly or serve the directory with `python3 -m http.server 8
 ## More tools
 
 [PromptVeil](https://sbarrima2-ux.github.io/promptveil/) · [RowMint](https://sbarrima2-ux.github.io/rowmint/) · [Gatecheck](https://sbarrima2-ux.github.io/gatecheck/) · [Pairloom](https://sbarrima2-ux.github.io/pairloom/)
+
+### Model sources
+
+[Qwen2.5 0.5B Instruct](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) via [Transformers.js](https://huggingface.co/docs/transformers.js) and [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2). Revisions are pinned in runtime.mjs. Model outputs can be wrong. Test with non-sensitive examples first.

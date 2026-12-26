@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SourceNest · Ask your notes</title><meta name="description" content="Find lines that match your question and compare up to three passages with line numbers.">
+<title>SourceNest · Find a supported answer</title><meta name="description" content="Search by meaning and keywords, retry weak matches and check the answer against the source text.">
 <style>
 :root{--accent:#bbaaff;color-scheme:dark}
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:1230px;background:#101318;color:#f7f8fa;font:16px/1.55 system-ui}
@@ -27,10 +27,42 @@ input::file-selector-button{padding:8px;border-radius:8px;border:0;margin-right:
 #status[data-tone=warn]{color:#ffc391}
 #status[data-tone=error]{color:#ff9999}
 @media(max-width:480px){button,.pill{padding:10px 12px}textarea{font-size:16px}nav .bar{gap:8px}}
+[hidden]{display:none!important}
+#mode{display:inline-flex;gap:4px;padding:4px;border-radius:28px;background:#20252e;margin:0 0 18px}
+#mode button{border:0;color:#bdc6d6}
+#mode button[aria-pressed=true],#infer{background:var(--accent);color:#101318}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#lab p,select{font-size:14px}#lab textarea{min-height:160px}
+#lab small{font-size:11px;letter-spacing:1px}
+#answer{min-height:120px;max-height:390px}
+#visual:empty{display:none}#lab h2{line-height:1.2}
+#lab select{padding:8px;border-radius:10px}#lab p{overflow-wrap:anywhere}
+header{padding:28px 0}#modelNote{font-size:13px}
+@media(max-width:760px){#lab{grid-template-columns:minmax(0,1fr)}}
 </style>
 <nav><strong><span>◩</span> SourceNest</strong><div class="bar"><a href="https://github.com/sbarrima2-ux/sourcenest">GitHub ↗</a><button id="share">Share</button><a class="pill" href="https://github.com/sbarrima2-ux/sourcenest/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20SourceNest.%20Please%20reply%20here." title="Open a public sponsorship inquiry">♡ Sponsor</a></div></nav>
-<header><div><small>04 / RETRIEVAL</small><h1>Ask your notes</h1><p>Find lines that match your question and compare up to three passages with line numbers.</p></div><svg aria-hidden="true" viewBox="0 0 300 200" fill="none" stroke="#bbaaff"><rect x="56" y="24" width="150" height="150" rx="74" transform="rotate(32 150 100) translate(0.0 0)"/><rect x="58" y="25" width="147" height="147" rx="74" transform="rotate(37 150 100) translate(1.7 0)"/><rect x="60" y="26" width="144" height="144" rx="74" transform="rotate(42 150 100) translate(3.4 0)"/><rect x="62" y="27" width="141" height="141" rx="74" transform="rotate(47 150 100) translate(5.1 0)"/><rect x="64" y="28" width="138" height="138" rx="74" transform="rotate(52 150 100) translate(6.8 0)"/><rect x="66" y="29" width="135" height="135" rx="74" transform="rotate(57 150 100) translate(8.5 0)"/><rect x="68" y="30" width="132" height="132" rx="74" transform="rotate(62 150 100) translate(10.2 0)"/><rect x="70" y="31" width="129" height="129" rx="74" transform="rotate(67 150 100) translate(11.9 0)"/><rect x="72" y="32" width="126" height="126" rx="74" transform="rotate(72 150 100) translate(13.6 0)"/><rect x="74" y="33" width="123" height="123" rx="74" transform="rotate(77 150 100) translate(15.299999999999999 0)"/><rect x="76" y="34" width="120" height="120" rx="74" transform="rotate(82 150 100) translate(17.0 0)"/><rect x="78" y="35" width="117" height="117" rx="74" transform="rotate(87 150 100) translate(18.7 0)"/><rect x="80" y="36" width="114" height="114" rx="74" transform="rotate(92 150 100) translate(20.4 0)"/><rect x="82" y="37" width="111" height="111" rx="74" transform="rotate(97 150 100) translate(22.099999999999998 0)"/><rect x="84" y="38" width="108" height="108" rx="74" transform="rotate(102 150 100) translate(23.8 0)"/><rect x="86" y="39" width="105" height="105" rx="74" transform="rotate(107 150 100) translate(25.5 0)"/><rect x="88" y="40" width="102" height="102" rx="74" transform="rotate(112 150 100) translate(27.2 0)"/><rect x="90" y="41" width="99" height="99" rx="74" transform="rotate(117 150 100) translate(28.9 0)"/><rect x="92" y="42" width="96" height="96" rx="74" transform="rotate(122 150 100) translate(30.599999999999998 0)"/><rect x="94" y="43" width="93" height="93" rx="74" transform="rotate(127 150 100) translate(32.3 0)"/><rect x="96" y="44" width="90" height="90" rx="74" transform="rotate(132 150 100) translate(34.0 0)"/><rect x="98" y="45" width="87" height="87" rx="74" transform="rotate(137 150 100) translate(35.699999999999996 0)"/><rect x="100" y="46" width="84" height="84" rx="74" transform="rotate(142 150 100) translate(37.4 0)"/><rect x="102" y="47" width="81" height="81" rx="74" transform="rotate(147 150 100) translate(39.1 0)"/><rect x="104" y="48" width="78" height="78" rx="74" transform="rotate(152 150 100) translate(40.8 0)"/><rect x="106" y="49" width="75" height="75" rx="74" transform="rotate(157 150 100) translate(42.5 0)"/><rect x="108" y="50" width="72" height="72" rx="74" transform="rotate(162 150 100) translate(44.199999999999996 0)"/><rect x="110" y="51" width="69" height="69" rx="74" transform="rotate(167 150 100) translate(45.9 0)"/></svg></header>
-<main><section><div class="bar"><label for="input">Question first, then one passage per line</label><div class="bar"><button id="alt">Try conflicting notes</button><button id="reset">Reset</button></div></div>
+<header><div><small>04 / RETRIEVAL</small><h1>Find a supported answer</h1><p>Search by meaning and keywords, retry weak matches and check the answer against the source text.</p></div><svg aria-hidden="true" viewBox="0 0 300 200" fill="none" stroke="#bbaaff"><rect x="56" y="24" width="150" height="150" rx="74" transform="rotate(32 150 100) translate(0.0 0)"/><rect x="58" y="25" width="147" height="147" rx="74" transform="rotate(37 150 100) translate(1.7 0)"/><rect x="60" y="26" width="144" height="144" rx="74" transform="rotate(42 150 100) translate(3.4 0)"/><rect x="62" y="27" width="141" height="141" rx="74" transform="rotate(47 150 100) translate(5.1 0)"/><rect x="64" y="28" width="138" height="138" rx="74" transform="rotate(52 150 100) translate(6.8 0)"/><rect x="66" y="29" width="135" height="135" rx="74" transform="rotate(57 150 100) translate(8.5 0)"/><rect x="68" y="30" width="132" height="132" rx="74" transform="rotate(62 150 100) translate(10.2 0)"/><rect x="70" y="31" width="129" height="129" rx="74" transform="rotate(67 150 100) translate(11.9 0)"/><rect x="72" y="32" width="126" height="126" rx="74" transform="rotate(72 150 100) translate(13.6 0)"/><rect x="74" y="33" width="123" height="123" rx="74" transform="rotate(77 150 100) translate(15.299999999999999 0)"/><rect x="76" y="34" width="120" height="120" rx="74" transform="rotate(82 150 100) translate(17.0 0)"/><rect x="78" y="35" width="117" height="117" rx="74" transform="rotate(87 150 100) translate(18.7 0)"/><rect x="80" y="36" width="114" height="114" rx="74" transform="rotate(92 150 100) translate(20.4 0)"/><rect x="82" y="37" width="111" height="111" rx="74" transform="rotate(97 150 100) translate(22.099999999999998 0)"/><rect x="84" y="38" width="108" height="108" rx="74" transform="rotate(102 150 100) translate(23.8 0)"/><rect x="86" y="39" width="105" height="105" rx="74" transform="rotate(107 150 100) translate(25.5 0)"/><rect x="88" y="40" width="102" height="102" rx="74" transform="rotate(112 150 100) translate(27.2 0)"/><rect x="90" y="41" width="99" height="99" rx="74" transform="rotate(117 150 100) translate(28.9 0)"/><rect x="92" y="42" width="96" height="96" rx="74" transform="rotate(122 150 100) translate(30.599999999999998 0)"/><rect x="94" y="43" width="93" height="93" rx="74" transform="rotate(127 150 100) translate(32.3 0)"/><rect x="96" y="44" width="90" height="90" rx="74" transform="rotate(132 150 100) translate(34.0 0)"/><rect x="98" y="45" width="87" height="87" rx="74" transform="rotate(137 150 100) translate(35.699999999999996 0)"/><rect x="100" y="46" width="84" height="84" rx="74" transform="rotate(142 150 100) translate(37.4 0)"/><rect x="102" y="47" width="81" height="81" rx="74" transform="rotate(147 150 100) translate(39.1 0)"/><rect x="104" y="48" width="78" height="78" rx="74" transform="rotate(152 150 100) translate(40.8 0)"/><rect x="106" y="49" width="75" height="75" rx="74" transform="rotate(157 150 100) translate(42.5 0)"/><rect x="108" y="50" width="72" height="72" rx="74" transform="rotate(162 150 100) translate(44.199999999999996 0)"/><rect x="110" y="51" width="69" height="69" rx="74" transform="rotate(167 150 100) translate(45.9 0)"/></svg></header>
+<div id="mode"><button id="smart" aria-pressed="true">AI lab</button><button id="quick" aria-pressed="false">Quick mode</button></div>
+<div id="lab" role="region" aria-label="AI lab">
+<section>
+<div class="bar"><label for="seed">Question first, then one passage per line</label><button id="another">Try another</button></div>
+<textarea id="seed" spellcheck="false">How long is the trial?
+The studio plan includes five seats.
+The free trial lasts 14 days.
+Invoices arrive on the first Monday.</textarea>
+<div class="bar"><button id="restore">Reset</button><button id="infer">Search with AI →</button></div>
+<small>MiniLM + Qwen2.5 · first download ≈ 550 MB</small>
+</section>
+<section><div aria-live="polite"><h2 id="outcome">Ready to run</h2><p id="summary">Hybrid retrieval</p></div>
+<pre id="answer" tabindex="0">01   Rank lines by meaning and keyword overlap.
+02   Look for an answer in the best passages.
+03   Retry once, then cite the text or decline.
+
+Use up to 20 short passages.</pre><div id="visual"></div>
+<div class="bar"><button id="exportResult" disabled>Download result ↓</button><button id="stop" hidden>Stop</button></div>
+</section></div>
+<p id="modelNote">Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.</p>
+<main hidden><section><div class="bar"><label for="input">Question first, then one passage per line</label><div class="bar"><button id="alt">Try conflicting notes</button><button id="reset">Reset</button></div></div>
 <textarea id="input" spellcheck="false" aria-describedby="limits">How long is the trial?
 The studio plan includes five seats.
 The free trial lasts 14 days.
@@ -38,9 +70,9 @@ Invoices arrive on the first Monday.</textarea>
 <div class="bar"><small>LOCAL ONLY</small><button id="run">Find evidence →</button></div></section>
 <section aria-live="polite"><div><h2 id="status"></h2><div id="meta"></div></div><pre tabindex="0" id="out"></pre>
 <div class="bar"><button id="copy">Copy result</button><button id="save">Download ↓</button></div></section></main>
-<aside id="limits">All keywords must appear on one line. “How long” also requires a duration such as 14 days. Compare up to three quotes and verify the meaning yourself.</aside>
+<aside id="limits" hidden>All keywords must appear on one line. “How long” also requires a duration such as 14 days. Compare up to three quotes and verify the meaning yourself.</aside>
 <footer><a href="https://github.com/sbarrima2-ux">@sbarrima2-ux</a> Share sends the demo link only. Sponsor opens a public GitHub inquiry.</footer>
-<script src="engine.js?v=2"></script>
+<script src="engine.js?v=3"></script>
 <script>
 const el=id=>document.getElementById(id)
 const input=el('input'), example=input.value
@@ -78,4 +110,95 @@ el('save').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 render()
+</script><script>
+const labTitle=document.querySelector('h1'), tagline=document.querySelector('header p')
+const initialTitle=labTitle.textContent, initialDesc=tagline.textContent
+function switchMode(ai){
+ el('smart').setAttribute('aria-pressed',String(ai))
+ el('quick').setAttribute('aria-pressed',String(!ai))
+ document.querySelector('main').hidden=el('limits').hidden=ai
+ el('lab').hidden=el('modelNote').hidden=!ai
+ labTitle.textContent=ai?initialTitle:"Ask your notes"
+ tagline.textContent=ai?initialDesc:"Find lines that match your question and compare up to three passages with line numbers."
+}
+el('smart').onclick=()=>switchMode(true)
+el('quick').onclick=()=>switchMode(false)
+const seed=el('seed'), initial=seed.value
+const note=el('answer').textContent
+let worker, result, generation=0
+function busy(flag){
+ el('infer').disabled=seed.disabled=el('another').disabled=flag
+ if(el('upload')) el('upload').disabled=flag
+ el('stop').hidden=!flag
+}
+function clearResult(){
+ generation++
+ worker?.terminate()
+ worker=null
+ busy(false)
+ result=null
+ el('exportResult').disabled=true
+ el('outcome').textContent='Ready to run'
+ el('visual').replaceChildren()
+ el('summary').textContent=''
+ el('answer').textContent=note
+}
+function show(r){
+ busy(false)
+ result=r
+ el('outcome').textContent=r.title
+ el('summary').textContent=r.meta
+ el('answer').textContent=r.body
+ el('exportResult').disabled=false
+ r.draw?.(el('visual'))
+}
+function fail(msg){
+ clearResult()
+ el('outcome').textContent='Could not run'
+ el('answer').textContent=msg+'\nQuick mode is available without a model download.'
+}
+el('stop').onclick=clearResult
+seed.oninput=clearResult
+el('restore').onclick=()=>{clearResult();seed.value=initial}
+el('another').onclick=()=>{clearResult();seed.value="How much is shipping?\nThe free trial lasts 14 days.\nInvoices arrive on the first Monday."}
+el('exportResult').onclick=()=>{
+ if(!result)return
+ const href=URL.createObjectURL(new Blob([result.csv??result.body],{type:result.csv?'text/csv':'text/plain'}))
+ const a=document.createElement('a')
+ a.href=href
+ a.download=result.csv?'repaired.csv':'result.txt'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(href),1000)
+}
+if(el('upload'))el('upload').onchange=async e=>{
+ const file=e.target.files[0]
+ e.target.value=''
+ if(!file)return
+ clearResult()
+ if(file.size>8000)return fail('Use a CSV of up to 8 KB.')
+ try{seed.value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}
+ catch{fail('Choose a UTF-8 file.')}
+}
+el('infer').onclick=async()=>{
+ if(!seed.value.trim()||seed.value.length>8000)return fail('Enter 1–8,000 characters.')
+ const id=++generation
+ el('visual').replaceChildren()
+ el('outcome').textContent='Running locally…'
+ el('answer').textContent='Preparing the model…'
+ el('summary').textContent=''
+ el('exportResult').disabled=true
+ busy(true)
+ try{
+ if(location.protocol==='file:')throw Error('Open the hosted demo or use a local HTTP server.')
+ worker??=new Worker('./worker.mjs?v=3',{type:'module'})
+ worker.onmessage=e=>{
+   if(id!==generation)return
+   if(e.data.progress)el('answer').textContent=e.data.progress
+   else if(e.data.error)fail(e.data.error)
+   else show(e.data.result)
+ }
+ worker.onerror=()=>fail('Model worker unavailable. Check browser support and network access.')
+ worker.postMessage(seed.value)
+ }catch(e){if(id===generation)fail(e.message)}
+}
 </script></html>
