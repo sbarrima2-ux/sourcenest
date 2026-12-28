@@ -37,10 +37,10 @@ export async function run(input,api){
       trace.push('Line '+d.n+' · BM25 '+d.bm.toFixed(2)+' · cosine '+d.cosine.toFixed(2))
       if(d.cosine<0.34 || (duration&&!unit.test(d.text))) continue
       // Keep only direct subject + duration statements. Do not guess across clauses.
-      if(duration && d.cosine>=0.5 && words(q).length===1){
+      if(duration && words(q).length===1){
         const direct=/^\s*(?:the |a )?(?:free )?([a-z]+) (?:lasts|runs for|is) (\d+ (?:days?|hours?|weeks?|months?|years?))(?: long)?[.!]?\s*$/i.exec(d.text)
         if(direct && direct[1].toLowerCase()!==words(q)[0]) continue
-        if(direct) candidates.set(d.n,{answer:direct[2],d})
+        if(direct && d.cosine>=0.5) candidates.set(d.n,{answer:direct[2],d})
       }
       const prompt='Passage: Accounts cost $5.\nQuestion: What does an account cost?\nAnswer: $5\nPassage: The gym is closed.\nQuestion: What does an account cost?\nAnswer: UNKNOWN\nPassage: '+d.text+'\nQuestion: '+q+'\nAnswer:'
       const answer=(await api.generate(prompt,16)).text.replace(/[.!]+$/,'').trim()
